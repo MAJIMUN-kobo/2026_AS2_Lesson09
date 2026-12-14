@@ -6,7 +6,10 @@
 >   - 3次元配列のマップデータ
 > - [BoxelBlock.cs](https://github.com/MAJIMUN-kobo/2026_AS2_Lesson09/blob/main/Assets/_AS2_Lesson09/Scripts/BoxelBlock.cs)
 >   - ブロックタイプによるマテリアルの変更
->  
+> - [DroneCamera.cs](https://github.com/MAJIMUN-kobo/2026_AS2_Lesson09/blob/main/Assets/_AS2_Lesson09/Scripts/DroneCamera.cs)
+>   - 前後左右と上下の移動
+>   - マウスでの視点移動
+>   
 > ### ☆チャレンジ課題
 > - カメラの中心に捉えたブロックの情報を取得する
 > - レイキャストを使った判定
