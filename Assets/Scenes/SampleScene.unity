@@ -195,7 +195,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bb732abd5b44e484881847d401b4d29e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DroneCamera
-  _camera: {fileID: 0}
+  _camera: {fileID: 330585545}
+  _tiltInvart: 1
+  _panInvart: 0
+  _moveSpeed: 10
+  _lookIntensity: 5
 --- !u!1 &330585543
 GameObject:
   m_ObjectHideFlags: 0
