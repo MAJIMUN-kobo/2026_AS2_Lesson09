@@ -19,6 +19,8 @@ public class DroneCamera : MonoBehaviour
     private Vector3 _inputValueElevator;
     private Vector3 _inputValueLookAxis;
     private Vector3 _angles;
+    private BoxelBlock _lookBlockInfo;
+    private int _breakCount = 0;    // ブロックを壊した数
 
 
     void Start()
@@ -31,6 +33,17 @@ public class DroneCamera : MonoBehaviour
     {
         Movement();
         Looking();
+
+        GetBlockLookAt();   // ボクセル情報の取得を実行
+
+        if(Mouse.current.leftButton.wasPressedThisFrame)
+        {   // [左クリック]したなら...
+
+            if(_lookBlockInfo != null)
+            {
+                _lookBlockInfo.OnDamage(1, OnBlockBreaked);
+            }
+        }
     }
 
 
@@ -68,15 +81,46 @@ public class DroneCamera : MonoBehaviour
         // ☆ レイキャストを使った判定
         var rayOrigin = _camera.transform.position;     // レイの生成座標
         var rayDirection = _camera.transform.forward;   // レイの向き
-        var rayDistance = 10f;                          // レイの長さ
+        var rayDistance = 100f;                         // レイの長さ
 
         BoxelBlock getBlock = null;     // 取得したブロック情報
 
+        // === Raycast でブロック情報を取得 ===>
+        if(Physics.Raycast(rayOrigin, rayDirection, out RaycastHit hitInfo, rayDistance))
+        {   // 判定結果が true の場合...
+            getBlock = hitInfo.transform.GetComponent<BoxelBlock>();
 
-        Debug.Log($"ブロック情報 = { getBlock.name }");
+            // BoxelBlockを付けていないオブジェクトなら...
+            if (getBlock == null) return null;    // 強制終了
+
+            // 見つけたブロックを保持
+            _lookBlockInfo = getBlock;
+        }
+
+        Debug.Log($"ブロック情報 = {(getBlock != null ? getBlock.name : "ブロックがありません...")}");
+        
 
         // 取得できてなければ null を返却
         return null;
+    }
+
+
+    /// <summary>
+    /// (コールバックとして使う)壊したブロックのカウントアップ
+    /// </summary>
+    public void OnBlockBreaked()
+    {
+        _breakCount++;
+
+        BoxelGenerator generator = GameObject.FindAnyObjectByType<BoxelGenerator>();
+        generator.BlockBreak(_lookBlockInfo.GetMapIndex());
+
+        if((16*16*16) <= _breakCount)
+        {
+            Debug.Log("すべて破壊完了！！おめでとう！！");
+        }
+
+        Debug.Log($"破壊カウント:{ _breakCount }");
     }
 
 
