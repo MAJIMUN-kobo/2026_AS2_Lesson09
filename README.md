@@ -1,5 +1,15 @@
 
 # Lesson09 ボクセルワールドの生成
+> ## 2026-12-21 Update.
+> ### ワールド生成を条件で生成する
+> - [BoxelGenerator.cs](https://github.com/MAJIMUN-kobo/2026_AS2_Lesson09/blob/main/Assets/_AS2_Lesson09/Scripts/BoxelGenerator.cs)
+>   - 条件を付けてマップを生成する
+>  
+> ### ドローンで見ているブロックを破壊する
+> - [DroneCamera.cs](https://github.com/MAJIMUN-kobo/2026_AS2_Lesson09/blob/main/Assets/_AS2_Lesson09/Scripts/DroneCamera.cs)
+>   - Raycastでの取得  
+
+
 > ## 2026-12-14 Update.
 > ### ワールド生成
 > - [BoxelGenerator.cs](https://github.com/MAJIMUN-kobo/2026_AS2_Lesson09/blob/main/Assets/_AS2_Lesson09/Scripts/BoxelGenerator.cs)
